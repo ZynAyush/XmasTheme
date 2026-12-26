@@ -1,64 +1,40 @@
-# Xmas Theme
+# XMASTheme
 
-Drop-in, vanilla JS Christmas effects for any website. No build step, no
-dependencies: two files, a `<script>` tag, done.
+A drop-in Christmas effects library for websites, written in vanilla JavaScript. It has no build step or external dependencies.
 
-Live demo: open `demo/live.html` in a browser. It is self-contained.
+## Demo
 
-Basic integration demo: open `demo/index.html` in a browser; it loads the library files from the project root.
+- **Live demo:** open [demo/live.html](demo/live.html). It runs on its own.
+- **Integration demo:** open [demo/index.html](demo/index.html). It loads the library files from the project root.
 
 ## Features
 
-- **Snow** and **Snowflakes** — two independently toggleable layers of
-  falling canvas particles (round flakes vs. unicode snowflake glyphs). Turn
-  on one, the other, or both.
-- **Snowfall density** — three intensity modes: low, medium, high.
-- **Snow on buttons** — any element with class `xmas-snow-btn` collects a
-  drift. It is a real row of snow columns: flakes land on it, it slumps to
-  its angle of repose, stays lumpy when full, and spills off the ends when
-  crowded. Touch the snow itself (not the button) and the touched part
-  slumps and slides off; wiping across it clears it. Drawn as an overlay
-  that follows the button, so your markup is never touched.
-- **Touch screens** — on phones and tablets (no cursor to wipe snow away) the
-  pile is limited to a thin dusting that stays on top; anything more slides
-  off. A tap on the snow still knocks it off.
-- **Real collisions** — shed snow has drag, terminal speed and shared wind.
-  Heavy lumps hit other buttons, splash into powder and add to those piles;
-  loose snow bounces dully and settles. Mark any other element with
-  `xmas-solid` to give snow a ledge to land on.
-- **Coloured snow on light pages** — white snow would vanish on a light
-  background, so flakes, shed snow and drifts switch to icy blue, lavender
-  and aqua tints (with a soft outline) automatically.
-- **Snow pile** — falling snow builds a soft pile along the bottom of the
-  page. Move the cursor through it to shovel: snow is thrown ahead, lands
-  and re-settles, and a berm builds up where you stopped. Snow shed from
-  buttons lands on it too. On touch screens it is limited to a thin layer.
-- **Hanging garland** — a string of glowing, twinkling bulbs across the top
-  of the viewport.
-- **Ornaments** — swinging baubles, stars, bells, candy canes and snowflakes
-  hanging on threads from the top edge. Hanging length is adjustable: a
-  "Ornament Length" control cycles short/medium/long/tall, or set any exact
-  scale with `XmasTheme.setOrnamentLength(scale)` (1 = default).
-- **Icicles** — a snowy ledge along the top edge with icicles hanging from it.
-- **Dark and light pages** — all decorations take their colours from CSS
-  variables that switch automatically with the page's look, so they stay
-  readable on both.
-- Every setting is remembered via `localStorage`.
+- **Snow and snowflakes:** two separate canvas layers. Enable either one or both.
+- **Snowfall density:** choose low, medium, or high.
+- **Snow on buttons:** add the `xmas-snow-btn` class to an element. Snow collects on the button, settles into uneven piles, and can be knocked or wiped away.
+- **Touch support:** on touch screens, button snow stays as a light layer and can be cleared with a tap.
+- **Snow collisions:** falling snow has drag, terminal speed, and shared wind. Larger clumps can hit other snow-covered buttons and break into smaller particles. Add `xmas-solid` to an element to give snow a surface to land on.
+- **Snow pile:** snow can collect along the bottom of the page. Moving the cursor through it pushes snow forward and builds up a pile. On touch screens, the layer stays thin.
+- **Garland:** a string of glowing, blinking bulbs across the top of the page.
+- **Ornaments:** hanging decorations that swing from the top edge. The built-in length control cycles through short, medium, long, and tall. You can also set an exact scale with the API.
+- **Icicles:** a snowy ledge with icicles along the top edge.
+- **Light and dark pages:** decoration colours adapt to the page's appearance.
+- **Saved settings:** preferences are stored in `localStorage`.
 
-## Install
+## Installation
 
-Copy `xmas-theme.css` and `xmas-theme.js` into your project, then:
+Copy `xmas-theme.css` and `xmas-theme.js` into your project, then add:
 
 ```html
 <link rel="stylesheet" href="xmas-theme.css" />
 <script src="xmas-theme.js"></script>
 <script>
-  XmasTheme.init();          // starts whichever features are on (or were saved)
-  XmasTheme.mountControls();  // adds the floating toggle panel, optional
+  XmasTheme.init();
+  XmasTheme.mountControls(); // Optional floating settings panel
 </script>
 ```
 
-Mark any button to collect snow:
+To let a button collect snow, add the `xmas-snow-btn` class:
 
 ```html
 <button class="xmas-snow-btn">Buy now</button>
@@ -67,23 +43,38 @@ Mark any button to collect snow:
 ## API
 
 ```js
-XmasTheme.init(options)
-// options: { snowDots, snowFlakes, snowDensity, buttonSnow, garland, ornaments, icicles, snowPile }
+XmasTheme.init(options);
+
+// options:
+// {
+//   snowDots,
+//   snowFlakes,
+//   snowDensity,
+//   buttonSnow,
+//   garland,
+//   ornaments,
+//   icicles,
+//   snowPile
+// }
+
 // snowDensity: "low" | "medium" | "high"
 
-XmasTheme.toggle("snowDots")     // "snowDots" | "snowFlakes" | "buttonSnow" | "garland" | "ornaments" | "icicles" | "snowPile"
-XmasTheme.cycleDensity()         // low -> medium -> high -> low
-XmasTheme.cycleOrnamentLength()  // short -> medium -> long -> tall -> short
-XmasTheme.setOrnamentLength(2.5) // any exact scale; 1 = default length
-XmasTheme.isEnabled("garland")
-XmasTheme.mountControls(selector) // optional target element, else floats bottom-right
-XmasTheme.refreshButtons()        // call after adding new .xmas-snow-btn elements dynamically
+XmasTheme.toggle("snowDots");
+// Available toggles:
+// "snowDots", "snowFlakes", "buttonSnow",
+// "garland", "ornaments", "icicles", "snowPile"
+
+XmasTheme.cycleDensity();          // low -> medium -> high -> low
+XmasTheme.cycleOrnamentLength();   // short -> medium -> long -> tall -> short
+XmasTheme.setOrnamentLength(2.5);  // 1 is the default length
+XmasTheme.isEnabled("garland");
+XmasTheme.mountControls(selector); // Optional target; defaults to bottom-right
+XmasTheme.refreshButtons();        // Call after adding buttons dynamically
 ```
 
-## Customizing colors
+## Custom colors
 
-Override the CSS variables in your own stylesheet, loaded after
-`xmas-theme.css`:
+Override the CSS variables in a stylesheet loaded after `xmas-theme.css`:
 
 ```css
 :root {
@@ -98,4 +89,4 @@ Override the CSS variables in your own stylesheet, loaded after
 
 **All Rights Reserved (ARR).** Copyright (c) 2026 ZynAyush.
 
-No license is granted to use, copy, modify, publish, distribute, sublicense, or sell this project, in whole or in part, without prior written permission from the copyright holder. Viewing or accessing this repository does not grant any additional rights.
+No permission is granted to use, copy, modify, publish, distribute, sublicense, or sell this project, in whole or in part, without prior written permission from the copyright holder. Accessing this repository does not grant additional rights.
