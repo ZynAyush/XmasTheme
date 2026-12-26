@@ -4,8 +4,8 @@ A drop-in Christmas effects library for websites, written in vanilla JavaScript.
 
 ## Demo
 
-- **Live demo:** open [demo/live.html](demo/live.html). It runs on its own.
-- **Integration demo:** open [demo/index.html](demo/index.html). It loads the library files from the project root.
+- **[Open the live demo](https://zynayush.github.io/XmasTheme/)** — try the effects in a running webpage and use the controls to switch them on or off.
+- **[Integration example](demo/index.html)** — see how to load the library files into another page.
 
 ## Features
 
