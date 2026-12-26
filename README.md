@@ -87,6 +87,6 @@ Override the CSS variables in a stylesheet loaded after `xmas-theme.css`:
 
 ## License
 
-**All Rights Reserved (ARR).** Copyright (c) 2026 ZynAyush.
+**MIT License.** Copyright (c) 2026 ZynAyush.
 
-No permission is granted to use, copy, modify, publish, distribute, sublicense, or sell this project, in whole or in part, without prior written permission from the copyright holder. Accessing this repository does not grant additional rights.
+See [LICENSE](LICENSE) for the full license text.
